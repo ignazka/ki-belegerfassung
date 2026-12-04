@@ -143,6 +143,7 @@ erreichbares Drive **sperrt** die App – das Dateisystem auf Streamlit Cloud is
 ├── feedback/          eine JSON-Datei je Prüfung
 ├── kategorien/        eine JSON-Datei je Kategorie-Version
 ├── lernrunden/        eine JSON-Datei je Runde „Aus Korrekturen lernen“
+├── einstellungen/     App-Einstellungen (z. B. Schiedsrichter an/aus), jüngster Eintrag je Name gilt
 ├── kalender_zugang/   Kalender-Verbindung (verschlüsselt), jüngster Eintrag gilt
 ├── nachfragen/        ältere Nachfragen (vor 2026-11-18), nur gelesen
 ├── entscheidungen/    Entscheidungen der ersten Version, nur gelesen

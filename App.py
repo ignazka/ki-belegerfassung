@@ -53,6 +53,8 @@ from storage import (
     beleg_laden,
     analyse_speichern,
     analysen_laden,
+    einstellung_laden,
+    einstellung_speichern,
     entscheidungen_laden,
     anlage_ordner,
     beispielbeleg_hochladen,
@@ -215,12 +217,29 @@ try:
     _kalender_seitenleiste()
 except Exception as e:  # Kalender darf die App nie blockieren
     st.sidebar.caption(f"Kalender: nicht verfügbar ({e})")
-# Schiedsrichter (großes Modell) für diese Sitzung abschalten – nur zum Testen, was er bringt
+# Schiedsrichter (großes Modell) abschalten – zum Testen, was er bringt. Die Wahl wird in der Ablage gespeichert
+# (einstellungen/) und gilt auch in den nächsten Sitzungen.
+if "schiedsrichter_an" not in st.session_state:
+    try:
+        st.session_state["schiedsrichter_an"] = bool(einstellung_laden("schiedsrichter_an", True))
+    except Exception:  # Einstellung nicht lesbar → Standard (an), App darf nicht blockieren
+        st.session_state["schiedsrichter_an"] = True
+
+
+def _schiedsrichter_merken() -> None:
+    try:
+        einstellung_speichern("schiedsrichter_an", bool(st.session_state["schiedsrichter_an"]),
+                                      aktueller_benutzer())
+    except Exception as e:
+        st.session_state["schiedsrichter_meldung"] = f"Einstellung nicht gespeichert ({e}) – gilt nur für diese Sitzung."
+
+
 st.sidebar.toggle(
-    "Schiedsrichter (großes Modell)", value=True, key="schiedsrichter_an",
+    "Schiedsrichter (großes Modell)", key="schiedsrichter_an", on_change=_schiedsrichter_merken,
     help="Liest bei Zweifeln ein größeres Modell nach. Ausgeschaltet gilt die erste Lesung, und jeder Zweifel geht "
-         "als Nachfrage an euch. Gilt nur für diese Sitzung (nach dem Neuladen wieder an) und wird bei jeder "
-         "Analyse vermerkt – die Auswertung kann dann mit und ohne vergleichen.")
+         "als Nachfrage an euch. Koschd mehr.")
+if st.session_state.get("schiedsrichter_meldung"):
+    st.sidebar.warning(st.session_state.pop("schiedsrichter_meldung"))
 SCHIEDSRICHTER_AN = st.session_state.get("schiedsrichter_an", True)
 if not SCHIEDSRICHTER_AN:
     st.sidebar.caption(":orange[:material/warning: Schiedsrichter aus – Zweifel gehen direkt zur Nachfrage.]")

@@ -73,3 +73,15 @@ def test_schiedsrichter_abschalten():
 def test_schiedsrichter_an_wird_nicht_vermerkt():
     _analysieren(A.app(ki={"dateien": [PNG]}), "Beleg analysieren")
     assert A.LESE_AUFRUFE[-1]["schiedsrichter"] is True and "schiedsrichter_aus" not in A.SPEICHER["analysen"][-1]
+
+
+def test_schiedsrichter_wahl_bleibt_fuer_naechste_sitzung():
+    """Der Schalter wird gespeichert und gilt in der nächsten Sitzung (neuer Start der App) weiter."""
+    at = A.app()
+    at.toggle(key="schiedsrichter_an").set_value(False).run()
+    assert A.SPEICHER["einstellungen"][-1]["name"] == "schiedsrichter_an"
+    assert A.SPEICHER["einstellungen"][-1]["wert"] is False
+    naechste = A.app(einstellungen=list(A.SPEICHER["einstellungen"]))
+    assert naechste.toggle(key="schiedsrichter_an").value is False
+    naechste.toggle(key="schiedsrichter_an").set_value(True).run()
+    assert A.app(einstellungen=list(A.SPEICHER["einstellungen"])).toggle(key="schiedsrichter_an").value is True

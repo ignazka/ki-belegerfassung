@@ -15,7 +15,7 @@ from PIL import Image
 from streamlit.testing.v1 import AppTest
 
 APP = Path(__file__).resolve().parents[1] / "App.py"
-ARTEN = ("analysen", "nachfragen", "feedback", "entscheidungen", "kategorien", "lernrunden")
+ARTEN = ("analysen", "nachfragen", "feedback", "entscheidungen", "kategorien", "lernrunden", "einstellungen")
 SPEICHER: dict[str, list[dict]] = {art: [] for art in ARTEN}
 KI: dict = {}  # analyse (dict), gruende (list) für beleg_lesen; text_antwort (dict) für text_anfrage_json
 ANFRAGEN: list[str] = []  # Nachrichten an text_anfrage_json
@@ -101,6 +101,10 @@ def einsetzen() -> None:
     storage.entscheidung_speichern = _anhaengen("entscheidungen")
     storage.kategorie_speichern = _anhaengen("kategorien")
     storage.lernrunde_speichern = _anhaengen("lernrunden")
+    storage.einstellung_speichern = lambda name, wert, bearbeiter=None: _anhaengen("einstellungen")(
+        {"name": name, "wert": wert, "bearbeiter": bearbeiter})
+    storage.einstellung_laden = lambda name, standard=None: next(
+        (e["wert"] for e in reversed(SPEICHER["einstellungen"]) if e.get("name") == name), standard)
     storage.nachfrage_speichern = lambda e: _anhaengen("nachfragen")(e) or True
     storage.schon_bewertet = lambda sha: any(f.get("datei_sha256") == sha for f in SPEICHER["feedback"])
     storage.beleg_speichern = lambda daten, name, sha: f"belege/{name}"

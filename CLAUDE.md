@@ -128,6 +128,7 @@ nutzt, in den **Drive-Papierkorb** (30 Tage wiederherstellbar; lokal `data/papie
 | `kalender_zugang/` | Kalender-Verbindung: `verbunden`, `konto`, `token_verschluesselt`, `kalender [{id, name}]`; jüngster Eintrag gilt, `verbunden: false` = getrennt |
 | `kategorien/` | Kategorie-Versionen (ggf. `aus_lernrunde`: übernommene Lernvorschläge); lesbare Kopien als Google-Doc in `Anlage KI Assistent/<Kategorie>/` |
 | `lernrunden/` | jede Runde „Aus Korrekturen lernen“ (Ursachen, Vorschläge); die jüngste wird wieder angezeigt |
+| `einstellungen/` | App-Einstellungen über die Sitzung hinaus (`name`, `wert`, `bearbeiter`), pro Name gilt der jüngste – bisher nur `schiedsrichter_an` |
 
 `App._alle_belege()` führt das pro Hash zusammen. Formate nur **erweitern**, nie umbenennen – alte
 Einträge müssen lesbar bleiben.
@@ -192,7 +193,7 @@ Kurzfristig:
 - **Verbesserungsrunden:** Prüfungen sammeln (ab ca. 20–30 Korrekturen), „Aus Korrekturen lernen“
   ausführen, Vorschläge im Kategorien-Tab testen und übernehmen; Wirkung über die Prompt-Version in der
   Auswertung vergleichen.
-- **Schiedsrichter testweise abschalten:** Schalter in der Seitenleiste (`schiedsrichter_an`, je Sitzung);
+- **Schiedsrichter testweise abschalten:** Schalter in der Seitenleiste (`schiedsrichter_an`, gespeichert in `einstellungen/`, gilt für alle und über die Sitzung hinaus);
   Analyse/Prüfung vermerken `schiedsrichter_aus`, Auswertung filtert danach.
 - **Schiedsrichter gezielt überspringen:** sobald „Wann hilft der Schiedsrichter?“ (Auswertung) für einen
   Auslöser genug Fälle ohne Wirkung zeigt, ihn dort in `pipeline.beleg_lesen` auslassen (wie schon bei rein

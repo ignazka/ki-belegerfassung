@@ -370,6 +370,18 @@ def lernrunden_laden() -> list[dict]:
     return _eintraege_laden("lernrunden")
 
 
+# Einstellungen der App (z. B. Schiedsrichter an/aus), die über die Sitzung hinaus gelten. Nur anhängen;
+# pro Name gilt der jüngste Eintrag.
+
+def einstellung_speichern(name: str, wert, bearbeiter: str | None = None) -> None:
+    _eintrag_speichern("einstellungen", {"name": name, "wert": wert, "bearbeiter": bearbeiter})
+
+
+def einstellung_laden(name: str, standard=None):
+    passend = [e for e in _eintraege_laden("einstellungen") if e.get("name") == name]
+    return max(passend, key=lambda e: e.get("zeitpunkt", ""))["wert"] if passend else standard
+
+
 # ---------------------------------------------------------------------------
 # Beleg entfernen (z. B. falsch hochgeladen): in den Papierkorb statt endgültig löschen
 # ---------------------------------------------------------------------------
